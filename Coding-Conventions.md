@@ -12,6 +12,7 @@ I'd like to keep this consistent with the style that's in use.
 * Use parens for all methods that aren't Rails-provided DSL methods.
 * Use JSON style for Hashes with symbols for keys
 * RDoc all public methods, including parameters, option hash keys, and return value
+* I use pretty aggressive code typography.  Please see that you do the same.
 
 ### Controllers
 
@@ -28,6 +29,16 @@ I'd like to keep this consistent with the style that's in use.
 * For "record"-style objects, please accept a `Hash` of values in the constructor (see e.g. `Job`) instead of big vomit of
 positional parameters.
 * Do not provide setter methods or other ways to mutate object instance internal state, preferring an immutable style.
+
+
+### Tests
+
+* Try to avoid introducing a mocking or stubbing framework.
+* test methods should assert all behavior of the call under test.  Do not make 10 tests with the same setup and method call to assert the 10 effects of that call.
+* Use `refute` and friends instead of `assert !` and friends
+* In model tests, avoid requiring Rails.  Use `quick_test_helper` and the provided `rails_require` and `lib_require`.
+* Controller tests assert the format of the JSON being exposed to the front-end.
+* Major features should have integration tests, as should any complex UI.
 
 ## CoffeeScript
 
@@ -52,6 +63,10 @@ Would love feedback on this.  In general, this is how I've written the Angular s
 * Use `$resource` everywhere possible to interact with the backend
 * Never ignore an error
 * Use directives for sharing markup as well as for, well, directives
+
+### Tests
+
+Again, my Angular tests might be really weird.  There's a ton of boilerplate in them that drives me bananas, so if you can help me understand how to reduce that, it would be appreciated.
 
 ## CSS
 
