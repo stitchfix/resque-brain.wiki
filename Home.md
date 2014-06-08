@@ -1,1 +1,3 @@
-Welcome to the resque-brain wiki!
+* [[Set Up]] - Get set up
+* [[Monitoring and Alerting]] - Understand Monitoring and Alerting
+
