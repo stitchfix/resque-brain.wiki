@@ -43,7 +43,7 @@ I realize this kinda sucks, but was the simplest thing to do and should at least
 
 ## Set Up Monitoring Tasks
 
-Currently, Resque Brain can be monitored by running rake tasks that log information that can be consumed by Librato.  You could certainly consume these messages yourself, or write custom notifiers (see [Monitoring and Alerting]).
+Currently, Resque Brain can be monitored by running rake tasks that log information that can be consumed by Librato.  You could certainly consume these messages yourself, or write custom notifiers (see [[Monitoring and Alerting]]).
 
 The tasks are:
 
