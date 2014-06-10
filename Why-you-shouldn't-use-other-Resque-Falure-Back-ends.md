@@ -7,7 +7,7 @@ The Airbrake backend could be used as an alerting system.  You should not do thi
 * You cannot re-try the failures unless you configure the `Multiple` back-end
 * Airbrake will notify you of every failure as it happens, except when it detects duplicates, which it is not very good at.
 
-In essence, coupling what jobs have failed from how you are notified has very little benefit.  Your jobs should be designed to retry, so you'll want to know about them and retry them.  Further, Airbrake's duplicate detection is extremely poor, and you will either get many notifications if your jobs fails repeatedly, or you will get no notifications when new failures occur.
+In essence, coupling what jobs have failed from how you are notified has very little benefit.  Your jobs should be designed to retry, so you'll want to know about them and retry them.  Further, Airbrake's duplicate detection is extremely poor, and you will either get many notifications if your jobs fail repeatedly (annoying), or you will get no notifications when new failures occur (potentially business-destroying).
 
 It is trivial to get notified on the size of your failed queues (see [[Monitoring and Alerting]]).
 
