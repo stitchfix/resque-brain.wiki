@@ -30,7 +30,7 @@ If all of your code is in one monolithic Rails app, you have bigger problems and
 
 If, on the other hand, you deploy multiple single purpose apps and services, you want to avoid single points of failure.
 
-Consider a two-application setup, where your public website (www) servers your customers and an admin console (admin) is used by your Customer Service and Support team.  Suppose that both systems require background jobs.
+Consider a two-application setup, where your public website (www) serves your customers and an admin console (admin) is used by your Customer Service and Support team.  Suppose that both systems require background jobs.
 
 Now, let's suppose they both share the same Resque instance.  You now have a situation where your admin server, if it were to create a large influx of jobs, can take down your public website.
 
