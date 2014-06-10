@@ -4,7 +4,7 @@ You might think it's weird to run more than one Resque and so why do you even ne
 
 There are three general ways that your Resque instance can become unavailable:
 
-* Redis or the machine its own dies/goes down
+* Redis or the machine it's own dies/goes down
 * Redis fills up
 * All connections in use, no new connections can be established
 
