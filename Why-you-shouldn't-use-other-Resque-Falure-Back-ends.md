@@ -17,10 +17,10 @@ Don't use the Airbrake backend.
 
 The default backend puts all failures in one failed queue.  The "multi queue" puts failures in a queue based on the queue the job was originally queued to.  So, if you have three queues, you'll have three failure queues.
 
-Ostensibly, this back-end is to make it easier to manage your failed queue, when you have many many failures, and different groups involved in their resolution.
+Ostensibly, this back-end solves the problem of having too many failed jobs that are the responsibility of too many different individuals or groups that the entire queue can't just be replayed.  The multi-queue backend is not the best solution to this problem.  In fact, you should avoid this situation entirely.
 
-In my opinion, this is a situation you should avoid.  You want empty failed queues, always, and you want failed jobs to be dealt with quickly.  You should *never* be in a situation where have to comb through weeks-old failures.  
+You want empty failed queues, always, and you want failed jobs to be dealt with quickly.  You should *never* be in a situation where have to comb through weeks-old failures.  
 
-I'm personally intimately familiar with why this back-end exists, and I believe the problem it solves is one you should avoid in other ways.  Such as [[running one resque per app|Why Run Multiple Resques?]] and having a solid [culture of monitoring & alerting](http://technology.stitchfix.com/blog/2013/12/10/startup-engineering-team-super-powers/).
+I'm personally familiar with why this back-end exists, but if you can avoid having the need for this, you and your infrastructure will be **far** easier to manage.  If your team **does** have this problem, a better solution is to move to [[running one resque per app|Why Run Multiple Resques?]] and try to evolve a [culture of monitoring & alerting](http://technology.stitchfix.com/blog/2013/12/10/startup-engineering-team-super-powers/).
 
 Do not use the multi-queue backend, **especially** if you are starting out or setting this all up from scratch.  Create a culture of a clean failed queue.
