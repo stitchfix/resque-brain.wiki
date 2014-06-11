@@ -1,9 +1,10 @@
-Getting Resque Brain up and running requires three steps (and a fourth optional step):
+Getting Resque Brain up and running requires three steps (and a few optional ones):
 
 1. Deploy it somewhere
 2. Tell it how to find the Resque instances
 3. Configure HTTP Auth
-4. (optional) set up monitoring tasks
+4. (optional) Adjust how long a job runs before it's been running "too long"
+5. (optional) set up monitoring tasks
 
 ## Deploy Resque Brain
 
@@ -40,6 +41,16 @@ Out of the box, it's configured to use HTTP Auth.  The username and password are
 * `HTTP_AUTH_PASSWORD` - password
 
 I realize this kinda sucks, but was the simplest thing to do and should at least work for anyone.
+
+## Adjust how long a job runs before it's been running "too long"
+
+By default, a job running for more than an hour is considered to be running for "too long".  While Resque Brain might someday allow configuring this per resque or even per job, right now it's global to all Resques.
+
+You can change this by setting the environment variable `RESQUE_BRAIN_STALE_WORKER_SECONDS`:
+
+```
+RESQUE_BRAIN_STALE_WORKER_SECONDS=7200 # 2 hours
+```
 
 ## Set Up Monitoring Tasks
 
