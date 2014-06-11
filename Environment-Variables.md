@@ -17,18 +17,18 @@ Comma delimited list of the names of the Resque instances to monitor.  These nam
 Where `XXX` is one of the names from `RESQUE_BRAIN_INSTANCES`.  This is the URL to the Redis instance backing the Resque named `XXX`.  The URL has this format:
 
 ```
-redis://username:password@host.name.here:port/database
-  ^        ^        ^            ^        ^     ^
-  |        |        |            |        |     |
-  |        |        |            |        |     \--Redis database number.  Omit if using 0 (the default)
-  |        |        |            |        |     
-  |        |        |            |        \-- port where Redis is running.  Do not rely on defaults
-  |        |        |            |        
-  |        |        |            \-- name or ip address of where Redis is running
-  |        |        |            
-  |        |        \--password to access Redis or blank if none
-  |        |        
- static    \--username to access Redis, or blank if none
+redis://user:pass@host.name:port/database
+  ^       ^    ^     ^        ^     ^
+  |       |    |     |        |     |
+  |       |    |     |        |     \--Redis database number.  Omit if using 0 (the default)
+  |       |    |     |        |     
+  |       |    |     |        \-- port where Redis is running.  Do not rely on defaults
+  |       |    |     |        
+  |       |    |     \-- name or ip address of where Redis is running
+  |       |    |            
+  |       |    \--password to access Redis or blank if none
+  |       |        
+ static   \--username to access Redis, or blank if none
 
 ```
 
