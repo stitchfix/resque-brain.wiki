@@ -10,6 +10,7 @@ This attempts to document all features of Resque Brain
 * Ability to Retry, Clear or Retry & Clear any failed job.
 * Ability to Retry, Clear or Retry & Clear **all** failed jobs.
 * Link to search google for failure message from failed queue.
+* View of the schedule, if using resque-scheduler, and the ability to manually queue scheduled jobs
 * Monitoring tasks that log stats to the log, consumable by Librato.
 * Auto-refresh of current view every 30 seconds.
 * Responsive, mobile-friendly UI
