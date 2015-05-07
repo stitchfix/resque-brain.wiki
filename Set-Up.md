@@ -17,19 +17,64 @@ The current repo has a Unicorn configuration, but Unicorn is not required.
 Configuration is very simple:
 
 1. Set the environment variable `RESQUE_BRAIN_INSTANCES` to a comma-delimited list of Resque names.  These names can be anything, but it's recommended that they not have spaces.  These names **will** show up in the UI, so make sure they make sense.
-2. For each Resque you listed, set an environment variable `RESQUE_BRAIN_INSTANCES_resqueName` to the URL to connect to that Resque's Redis.
+2. For each Resque you listed, set an environment variable named `RESQUENAME_RESQUE_REDIS_URL` to the URL to connect to that Resque's Redis.  The name from `RESQUE_BRAIN_INSTANCES` will be upper-cased and dashes will be replaced with underscores, so `admin-tool` becomes `ADMIN_TOOL`
 
 ### Example
 
 Suppose you have two Resques, one for your public website and one for your back-end admin console.  Suppose that both Redis instances are on the same machine (10.0.1.1), with the public website's on port 6379 and the admin console's on port 6345.  Let's also suppose that the admin console is using database 2 instead of the default of database 0.
 
 ```
-RESQUE_BRAIN_INSTANCES=admin,www
-RESQUE_BRAIN_INSTANCES_admin=redis://10.0.1.1:6379
-RESQUE_BRAIN_INSTANCES_www=redis://10.0.1.1:6345/2
+RESQUE_BRAIN_INSTANCES=admin-tool,www
+ADMIN_TOOL_RESQUE_REDIS_URL=redis://10.0.1.1:6379
+WWW_RESQUE_REDIS_URL=redis://10.0.1.1:6345/2
 ```
 
 You'll need to restart the app if you change these, as they are read on startup only.
+
+### Using Heroku's Add-on Sharing
+
+If you are on Heroku, a way to manage this is to use the [ability to share add-ons between apps](https://devcenter.heroku.com/articles/managing-add-ons#attaching-an-add-on-to-another-app).
+
+Suppose you have two apps on heroku, `public-site` and `admin`, each with their own RedisCloud add-on:
+
+```
+> heroku addons -a public-site
+=== Resources for public-site
+Plan                         Name                   Price
+---------------------------  ---------------------  -------------
+rediscloud:2500              looking-quickly-1234   $252.00/month
+
+=== Attachments for spectre-production
+Name                       Add-on                 Billing App
+-------------------------  ---------------------  ----------------------------
+REDISCLOUD                 looking-quickly-1234   public-site
+> heroku addons -a admin
+=== Resources for admin
+Plan                         Name                   Price
+---------------------------  ---------------------  -------------
+rediscloud:2500              seeing-slowly-2345     $252.00/month
+
+=== Attachments for spectre-production
+Name                       Add-on                 Billing App
+-------------------------  ---------------------  ----------------------------
+REDISCLOUD                 seeing-slowly-2345     admin
+```
+
+Suppose that your Resque Brain is deployed as the app `my-resque-brain`.  You can then attach your two RedisCloud addons from `public-site` and `admin` to `my-resque-brain` like so:
+
+```
+> heroku addons:attach --as PUBLIC_SITE_RESQUE_REDIS looking-quickly-1234 --app my-resque-brain
+> heroku addons:attach --as ADMIN_RESQUE_REDIS seeing-slowly-2345 --app my-resque-brain
+```
+This will attach them in Heroku's infrastructure and also set `PUBLIC_SITE_RESQUE_REDIS_URL` and `ADMIN_RESQUE_REDIS_URL` in `my-resque-brain`'s environment (note that the arguments to `--as` do not have the `_URL` suffix—Heroku adds that in the environment).
+
+You can now configure your Resque Brain like so:
+
+```
+> heroku config:set RESQUE_BRAIN_INSTANCES=public-site,admin --app my-resque-brain
+```
+
+
 
 ## Configure HTTP Auth
 
