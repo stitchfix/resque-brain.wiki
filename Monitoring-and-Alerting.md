@@ -46,10 +46,10 @@ module Monitoring
       @mailer_class = mailer_class
     end
 
-    def notify!(results)
-      results.each do |resque_name,items|
+    def notify!(check_results)
+      check_results.each do |check_result|
         if items.size > 0
-          @mailer_class.notify_mail(resque_name,items)
+          @mailer_class.notify_mail(check_result.resque_name,check_result.check_count)
         end
       end
     end
