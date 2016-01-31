@@ -25,11 +25,11 @@ end
 
 ### Checkers
 
-The checker simply implements `check!` and returns a results object.  That results object should be a hash where the keys are the names of the resque instances, and the values are something based on the check.  There are three checkers:
+The checker simply implements `check!` and returns an array of `CheckResult` objects. There are three checkers included:
 
-* `Monitoring::FailedJobCheck` - checks for failed jobs, and returns a hash mapping resque instance name to the list of failed jobs
-* `Monitoring::QueueSizeCheck` - checks the size of each queue in each resque, returning a hash of resque instance to hash of queues to jobs in those queues
-* `Monitoring::StaleWorkerCheck` - checks for workers running "too long" (based on the configuration of each `ResqueInstance`) and returns a hash of resque instance names to the list of stale workers.
+* `Monitoring::FailedJobCheck` - checks for failed jobs
+* `Monitoring::QueueSizeCheck` - checks the size of each queue in each resque
+* `Monitoring::StaleWorkerCheck` - checks for workers running "too long" (based on the configuration of each `ResqueInstance`)
 
 Generally, these checkers can be used for the things you should care about about your Resques.  The notifications are what you will want to customize.
 
