@@ -74,8 +74,6 @@ You can now configure your Resque Brain like so:
 > heroku config:set RESQUE_BRAIN_INSTANCES=public-site,admin --app my-resque-brain
 ```
 
-
-
 ## Configure HTTP Auth
 
 Currently, Resque Brain uses HTTP Auth to restrict access.  Since Resque Brain exposes destructive actions (and possibly proprietary data via your job payloads), you should restrict access to it.
@@ -96,6 +94,14 @@ You can change this by setting the environment variable `RESQUE_BRAIN_STALE_WORK
 ```
 RESQUE_BRAIN_STALE_WORKER_SECONDS=7200 # 2 hours
 ```
+
+## Caching the UI
+
+If you are monitoring many Resque instances or you tend to have a of jobs in flight, the UI will start to get slow.  Resque Brain includes a basic caching setup using Memcached.  By default, it's not used, but to use it:
+
+1. Configure and deploy a Memcached instance.
+1. Set `MEMCACHED_SERVERS` to the url to your memcached.  If you have a user/pass, set those in `MEMCACHED_USERNAME` and `MEMCACHED_PASSWORD`, respectively
+1. Set `RESQUE_BRAIN_CACHE_RESQUE_CALLS` to the value `true` in your deployment environment
 
 ## Set Up Monitoring Tasks
 
