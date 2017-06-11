@@ -8,6 +8,10 @@ HTTP Basic Auth Password to get access to Resque Brain's web UI.  Required.  No 
 
 HTTP Basic Auth Username to get access to Resque Brain's web UI.  Required.  No default value.
 
+## `RESQUE_BRAIN_CACHE_RESQUE_CALLS`
+
+If set to the string `true`, cacheable calls to the various Resque instances will be cached for 5 minutes.  Note that manipulation of the failed queue and queuing of scheduled jobs will smartly clear the caches related to those operations.
+
 ## `RESQUE_BRAIN_INSTANCES`
 
 Comma delimited list of the names of the Resque instances to monitor.  These names can be anything and will show up in the UI.  Recommend you not use spaces.  Required.  No default value.
