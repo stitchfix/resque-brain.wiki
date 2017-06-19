@@ -14,22 +14,37 @@ The current repo has a Unicorn configuration, but Unicorn is not required.
 
 ## Tell Resque Brain How To Find Resque Instances
 
-Configuration is very simple:
+### Current, Best Method
+
+1. Set the environment variable `RESQUE_BRIAN_INSTANCES` to `DERIVE`.  This instructs resque-brain to examine the environment and figure out what Resque instances it should monitor.
+1. Set however many environment variables ending in `RESQUE_REDIS_URL` you'd like to monitor.  These should be URLs to a redis the same as you'd give to your application's Resque instance.
+
+   For example, if you set these env vars:
+
+   ```
+   FOO_BAR_RESQUE_REDIS_URL
+   BLAH_RESQUE_REDIS_URL
+   CRUD_RESQUE_REDIS_URL
+   ```
+
+   Resque-brain will derive that you want to monitor these three resque instances, and name them "foo-bar", "blah", and "crud".
+
+### Old Explicitl Way
 
 1. Set the environment variable `RESQUE_BRAIN_INSTANCES` to a comma-delimited list of Resque names.  These names can be anything, but it's recommended that they not have spaces.  These names **will** show up in the UI, so make sure they make sense.
 2. For each Resque you listed, set an environment variable named `RESQUENAME_RESQUE_REDIS_URL` to the URL to connect to that Resque's Redis.  The name from `RESQUE_BRAIN_INSTANCES` will be upper-cased and dashes will be replaced with underscores, so `admin-tool` becomes `ADMIN_TOOL`
 
-### Example
+   For example:
 
-Suppose you have two Resques, one for your public website and one for your back-end admin console.  Suppose that both Redis instances are on the same machine (10.0.1.1), with the public website's on port 6379 and the admin console's on port 6345.  Let's also suppose that the admin console is using database 2 instead of the default of database 0.
+   Suppose you have two Resques, one for your public website and one for your back-end admin console.  Suppose that both Redis instances are on the same machine (10.0.1.1), with the public website's on port 6379 and the admin console's on port 6345.  Let's also suppose that the admin console is using database 2 instead of the default of database 0.
 
-```
-RESQUE_BRAIN_INSTANCES=admin-tool,www
-ADMIN_TOOL_RESQUE_REDIS_URL=redis://10.0.1.1:6379
-WWW_RESQUE_REDIS_URL=redis://10.0.1.1:6345/2
-```
+   ```
+   RESQUE_BRAIN_INSTANCES=admin-tool,www
+   ADMIN_TOOL_RESQUE_REDIS_URL=redis://10.0.1.1:6379
+   WWW_RESQUE_REDIS_URL=redis://10.0.1.1:6345/2
+   ```
 
-You'll need to restart the app if you change these, as they are read on startup only.
+   You'll need to restart the app if you change these, as they are read on startup only.
 
 ### Using Heroku's Add-on Sharing
 
