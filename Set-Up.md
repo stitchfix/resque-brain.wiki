@@ -29,7 +29,7 @@ The current repo has a Unicorn configuration, but Unicorn is not required.
 
    Resque-brain will derive that you want to monitor these three resque instances, and name them "foo-bar", "blah", and "crud".
 
-### Old Explicitl Way
+### Old Explicit Way
 
 1. Set the environment variable `RESQUE_BRAIN_INSTANCES` to a comma-delimited list of Resque names.  These names can be anything, but it's recommended that they not have spaces.  These names **will** show up in the UI, so make sure they make sense.
 2. For each Resque you listed, set an environment variable named `RESQUENAME_RESQUE_REDIS_URL` to the URL to connect to that Resque's Redis.  The name from `RESQUE_BRAIN_INSTANCES` will be upper-cased and dashes will be replaced with underscores, so `admin-tool` becomes `ADMIN_TOOL`
